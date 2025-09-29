@@ -25,6 +25,9 @@
             <x-nav-link class="hidden md:inline-flex" href="{{ route('admin.employees') }}" :active="request()->routeIs('admin.employees')">
               {{ __('Employee') }}
             </x-nav-link>
+            <x-nav-link class="hidden md:inline-flex" href="{{ route('admin.students') }}" :active="request()->routeIs('admin.students')">
+              {{ __('Siswa') }}
+            </x-nav-link>
             <x-nav-dropdown :active="request()->routeIs('admin.masters.*')" triggerClasses="text-nowrap">
               <x-slot name="trigger">
                 {{ __('Master Data') }}
@@ -170,6 +173,9 @@
         </x-responsive-nav-link>
         <x-responsive-nav-link href="{{ route('admin.employees') }}" :active="request()->routeIs('admin.employees')">
           {{ __('Employee') }}
+        </x-responsive-nav-link>
+        <x-responsive-nav-link href="{{ route('admin.students') }}" :active="request()->routeIs('admin.students')">
+          {{ __('Siswa') }}
         </x-responsive-nav-link>
         <x-responsive-nav-link href="{{ route('admin.masters.division') }}" :active="request()->routeIs('admin.masters.division')">
           {{ __('Division') }}

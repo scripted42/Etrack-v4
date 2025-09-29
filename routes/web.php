@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\BarcodeController;
 use App\Http\Controllers\Admin\MasterDataController;
 use App\Http\Controllers\Admin\AttendanceController;
 use App\Http\Controllers\Admin\EmployeeController;
+use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\ImportExportController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UserAttendanceController;
@@ -64,6 +65,10 @@ Route::middleware([
         Route::resource('/employees', EmployeeController::class)
             ->only(['index'])
             ->names(['index' => 'admin.employees']);
+
+        // Student/Siswa
+        Route::get('/students', [StudentController::class, 'index'])
+            ->name('admin.students');
 
         // Master Data
         Route::get('/masterdata/division', [MasterDataController::class, 'division'])
